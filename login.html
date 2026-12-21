@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso | MELY-DIAMOND</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      min-height: 85vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+      background: #130b20;
+      border: 1px solid #a855f7;
+      border-radius: 20px;
+      box-shadow: 0 0 30px #a855f744;
+    }
+    .auth-box h1 {
+      text-align: center;
+      color: #d8a5ff;
+      font-family: Orbitron, sans-serif;
+      margin-bottom: 12px;
+    }
+    .auth-box p {
+      text-align: center;
+      color: #aaa0b8;
+      margin-bottom: 20px;
+    }
+    .auth-box button {
+      width: 100%;
+      margin-top: 12px;
+    }
+    .auth-box a {
+      color: #d8a5ff;
+    }
+    .auth-message {
+      margin-top: 15px;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MELY-DIAMOND</div>
+    <nav><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="auth-container">
+    <section class="auth-box">
+      <h1>BIENVENIDO</h1>
+      <p>Entra o crea tu cuenta para disfrutar de nuestras recargas.</p>
+
+      <form id="loginForm">
+        <input id="email" type="email" placeholder="Tu correo electrónico" required>
+        <input id="password" type="password" placeholder="Tu contraseña" minlength="6" required>
+        <button class="primary-btn" type="submit">INICIAR SESIÓN</button>
+      </form>
+
+      <p style="margin-top:22px">¿No tienes cuenta?</p>
+
+      <form id="registerForm">
+        <input id="displayName" type="text" placeholder="Nombre que quieres mostrar" required>
+        <input id="newEmail" type="email" placeholder="Tu correo electrónico" required>
+        <input id="newPassword" type="password" placeholder="Crea una contraseña (mínimo 6 caracteres)" minlength="6" required>
+        <button class="primary-btn" type="submit">CREAR MI CUENTA</button>
+      </form>
+
+      <div class="auth-message" id="authMessage"></div>
+
+      <p style="margin-top:20px">
+        ¿Necesitas ayuda?
+        <a href="https://wa.me/5359072042" target="_blank">Contáctanos por WhatsApp</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © <span data-year></span> MELY-DIAMOND
+    <br>Mejores recargas, rapidez, confianza y precios bajos.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
