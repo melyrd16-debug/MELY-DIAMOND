@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración | MELY-DIAMOND</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px 18px;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+    }
+    .admin-card h3 {
+      color: #d8a5ff;
+      margin-bottom: 10px;
+    }
+    .admin-card p {
+      color: #aaa0b8;
+      font-size: 13px;
+    }
+    .admin-card button {
+      width: 100%;
+    }
+    .admin-note {
+      margin-top: 25px;
+      padding: 18px;
+      border: 1px solid #a855f7;
+      border-radius: 12px;
+      color: #d8a5ff;
+      background: #130b20;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MELY-DIAMOND</div>
+    <nav><a href="index.html">Ver tienda</a></nav>
+  </header>
+
+  <main class="admin-container">
+    <h1 class="section-title">PANEL DE ADMINISTRACIÓN</h1>
+
+    <div class="admin-grid">
+      <section class="panel admin-card">
+        <h3>🎮 Juegos</h3>
+        <p>Gestiona juegos, imágenes, monedas y productos.</p>
+        <button class="primary-btn" onclick="notReady()">Gestionar juegos</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>💎 Precios y productos</h3>
+        <p>Configura cantidades, precios e identificadores de productos.</p>
+        <button class="primary-btn" onclick="notReady()">Gestionar precios</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>👥 Clientes</h3>
+        <p>Consulta clientes, correos y saldos.</p>
+        <button class="primary-btn" onclick="notReady()">Ver clientes</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>💰 Créditos</h3>
+        <p>Configura el valor del crédito y las recargas de saldo.</p>
+        <button class="primary-btn" onclick="notReady()">Gestionar créditos</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>📦 Pedidos</h3>
+        <p>Consulta y administra las solicitudes de recarga.</p>
+        <button class="primary-btn" onclick="notReady()">Ver pedidos</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>💳 Métodos de pago</h3>
+        <p>Añade y administra las formas de pago.</p>
+        <button class="primary-btn" onclick="notReady()">Gestionar pagos</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>📢 Anuncios</h3>
+        <p>Publica avisos y ofertas en la tienda.</p>
+        <button class="primary-btn" onclick="notReady()">Crear anuncio</button>
+      </section>
+
+      <section class="panel admin-card">
+        <h3>⚙️ Mantenimiento</h3>
+        <p>Configura el estado de las recargas.</p>
+        <button class="primary-btn" onclick="notReady()">Configuración</button>
+      </section>
+    </div>
+
+    <div class="admin-note">
+      🔒 Panel privado. El acceso de administrador se protegerá
+      mediante autenticación y permisos seguros de Firebase.
+    </div>
+  </main>
+
+  <footer>MELY-DIAMOND · Administración</footer>
+
+  <script>
+    function notReady() {
+      alert("Esta función se conectará en la siguiente etapa.");
+    }
+  </script>
+</body>
+</html>
