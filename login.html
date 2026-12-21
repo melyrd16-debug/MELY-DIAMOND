@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Acceso | MELY-DIAMOND</title>
   <link rel="stylesheet" href="style.css">
+
   <style>
     .auth-container {
       min-height: 85vh;
@@ -14,6 +15,7 @@
       align-items: center;
       padding: 25px;
     }
+
     .auth-box {
       width: 100%;
       max-width: 420px;
@@ -23,152 +25,275 @@
       border-radius: 20px;
       box-shadow: 0 0 30px #a855f744;
     }
+
     .auth-box h1 {
       text-align: center;
       color: #d8a5ff;
       font-family: Orbitron, sans-serif;
       margin-bottom: 12px;
     }
+
     .auth-box p {
       text-align: center;
       color: #aaa0b8;
       margin-bottom: 20px;
     }
+
     .auth-box button {
       width: 100%;
       margin-top: 12px;
     }
+
     .auth-box a {
       color: #d8a5ff;
     }
+
     .auth-message {
       margin-top: 15px;
       font-size: 13px;
       text-align: center;
+      color: #d8a5ff;
     }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="logo">MELY-DIAMOND</div>
-    <nav><a href="index.html">Inicio</a></nav>
+    <nav>
+      <a href="index.html">Inicio</a>
+    </nav>
   </header>
 
   <main class="auth-container">
     <section class="auth-box">
-      <h1>BIENVENIDO</h1>
-      <p>Entra o crea tu cuenta para disfrutar de nuestras recargas.</p>
 
+      <h1>BIENVENIDO</h1>
+
+      <p>
+        Entra o crea tu cuenta para disfrutar de nuestras recargas.
+      </p>
+
+      <!-- INICIAR SESIÓN -->
       <form id="loginForm">
-        <input id="email" type="email" placeholder="Tu correo electrónico" required>
-        <input id="password" type="password" placeholder="Tu contraseña" minlength="6" required>
-        <button class="primary-btn" type="submit">INICIAR SESIÓN</button>
+
+        <input
+          id="email"
+          type="email"
+          placeholder="Tu correo electrónico"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="password"
+          type="password"
+          placeholder="Tu contraseña"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="primary-btn" type="submit">
+          INICIAR SESIÓN
+        </button>
+
       </form>
 
-      <p style="margin-top:22px">¿No tienes cuenta?</p>
+      <p style="margin-top:22px">
+        ¿No tienes cuenta? ¡Créala aquí!
+      </p>
 
+      <!-- CREAR CUENTA -->
       <form id="registerForm">
-        <input id="displayName" type="text" placeholder="Nombre que quieres mostrar" required>
-        <input id="newEmail" type="email" placeholder="Tu correo electrónico" required>
-        <input id="newPassword" type="password" placeholder="Crea una contraseña (mínimo 6 caracteres)" minlength="6" required>
-        <button class="primary-btn" type="submit">CREAR MI CUENTA</button>
+
+        <input
+          id="displayName"
+          type="text"
+          placeholder="Nombre que quieres mostrar"
+          autocomplete="nickname"
+          required
+        >
+
+        <input
+          id="newEmail"
+          type="email"
+          placeholder="Tu correo electrónico"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          id="newPassword"
+          type="password"
+          placeholder="Crea una contraseña (mínimo 6 caracteres)"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <button class="primary-btn" type="submit">
+          CREAR MI CUENTA
+        </button>
+
       </form>
 
       <div class="auth-message" id="authMessage"></div>
 
       <p style="margin-top:20px">
         ¿Necesitas ayuda?
-        <a href="https://wa.me/5359072042" target="_blank">Contáctanos por WhatsApp</a>
+        <a
+          href="https://wa.me/5359072042"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Contáctanos por WhatsApp
+        </a>
       </p>
+
     </section>
   </main>
 
   <footer>
     © <span data-year></span> MELY-DIAMOND
-    <br>Mejores recargas, rapidez, confianza y precios bajos.
+    <br>
+    Mejores recargas, rapidez, confianza y precios bajos.
   </footer>
 
   <script src="app.js"></script>
+
+  <!-- CONEXIÓN CON FIREBASE -->
+  <script type="module">
+
+    import { auth, db } from "./firebase.js";
+
+    import {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+    import {
+      doc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authMessage = document.getElementById("authMessage");
+
+    function showMessage(message) {
+      authMessage.textContent = message;
+    }
+
+    // INICIAR SESIÓN
+    loginForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      showMessage("Comprobando tus datos...");
+
+      try {
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+        showMessage("¡Bienvenido a MELY-DIAMOND!");
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+
+        console.error(error);
+
+        const messages = {
+          "auth/invalid-credential": "Correo o contraseña incorrectos.",
+          "auth/invalid-email": "El correo electrónico no es válido.",
+          "auth/too-many-requests": "Demasiados intentos. Prueba más tarde.",
+          "auth/network-request-failed": "Revisa tu conexión a Internet."
+        };
+
+        showMessage(
+          messages[error.code] ||
+          "No se pudo iniciar sesión. Inténtalo de nuevo."
+        );
+
+      }
+
+    });
+
+    // CREAR CUENTA
+    registerForm.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const name = document.getElementById("displayName").value.trim();
+      const email = document.getElementById("newEmail").value.trim();
+      const password = document.getElementById("newPassword").value;
+
+      if (!name) {
+        showMessage("Escribe tu nombre de usuario.");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("La contraseña debe tener al menos 6 caracteres.");
+        return;
+      }
+
+      showMessage("Creando tu cuenta...");
+
+      try {
+
+        const result = await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
+
+        await updateProfile(result.user, {
+          displayName: name
+        });
+
+        await setDoc(
+          doc(db, "users", result.user.uid),
+          {
+            name: name,
+            email: email,
+            createdAt: serverTimestamp()
+          }
+        );
+
+        showMessage("¡Cuenta creada correctamente!");
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+
+        console.error(error);
+
+        const messages = {
+          "auth/email-already-in-use": "Ese correo ya tiene una cuenta.",
+          "auth/invalid-email": "El correo electrónico no es válido.",
+          "auth/weak-password": "La contraseña es demasiado débil.",
+          "auth/network-request-failed": "Revisa tu conexión a Internet.",
+          "permission-denied": "Firebase no permite guardar el perfil. Hay que revisar las reglas."
+        };
+
+        showMessage(
+          messages[error.code] ||
+          "No se pudo crear la cuenta. Inténtalo de nuevo."
+        );
+
+      }
+
+    });
+
+  </script>
+
 </body>
 </html>
 
-<script type="module">
-import { auth, db } from "./firebase.js";
-
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  updateProfile
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-  doc,
-  setDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-// INICIAR SESIÓN
-const loginForm = document.getElementById("loginForm");
-
-if (loginForm) {
-  loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      window.location.href = "index.html";
-    } catch (error) {
-      alert("No se pudo iniciar sesión. Comprueba tu correo y contraseña.");
-      console.error(error);
-    }
-  });
-}
-
-// REGISTRAR CUENTA
-const registerEmail = document.getElementById("newEmail");
-
-if (registerEmail) {
-  const registerForm = registerEmail.closest("form");
-
-  registerForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("displayName").value.trim();
-    const email = registerEmail.value.trim();
-    const password = document.getElementById("newPassword").value;
-
-    if (!name) {
-      alert("Escribe tu nombre de usuario.");
-      return;
-    }
-
-    try {
-      const result = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-      await updateProfile(result.user, {
-        displayName: name
-      });
-
-      await setDoc(doc(db, "users", result.user.uid), {
-        name: name,
-        email: email,
-        createdAt: serverTimestamp()
-      });
-
-      alert("¡Tu cuenta MELY-DIAMOND ha sido creada!");
-      window.location.href = "index.html";
-
-    } catch (error) {
-      console.error(error);
-      alert("No se pudo crear la cuenta. Revisa los datos e inténtalo de nuevo.");
-    }
-  });
-}
-</script>
