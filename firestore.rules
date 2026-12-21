@@ -1,0 +1,72 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function loggedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return loggedIn() && request.auth.token.admin == true;
+    }
+
+    match /users/{userId} {
+      allow read: if loggedIn() &&
+        (request.auth.uid == userId || isAdmin());
+
+      allow create: if loggedIn() &&
+        request.auth.uid == userId &&
+        request.resource.data.keys().hasOnly([
+          'name', 'email', 'createdAt'
+        ]);
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /games/{gameId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow create: if loggedIn() &&
+        request.resource.data.userId == request.auth.uid;
+
+      allow read: if isAdmin() ||
+        (loggedIn() &&
+        resource.data.userId == request.auth.uid);
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /creditTransactions/{transactionId} {
+      allow read: if isAdmin() ||
+        (loggedIn() &&
+        resource.data.userId == request.auth.uid);
+
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /paymentMethods/{paymentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
